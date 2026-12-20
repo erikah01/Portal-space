@@ -1,0 +1,14 @@
+# Recovery: parachutes. PLACEHOLDER NUMBERS.
+# cd_s_m2 is drag coefficient times area. deploy_at is "apogee" or a height
+# above the ground in metres (opens on the way down).
+
+enabled: true
+parachutes:
+  - name: drogue
+    cd_s_m2: 0.8
+    deploy_at: apogee
+    lag_s: 1.5               # time from the signal until it is open
+  - name: main
+    cd_s_m2: 10.0
+    deploy_at: 450
+    lag_s: 1.5

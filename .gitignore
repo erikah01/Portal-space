@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.DS_Store
+.venv/
+# saved runs are kept locally; commit one on purpose with: git add -f runs/<folder>
+runs/*
+!runs/.gitkeep

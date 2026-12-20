@@ -1,0 +1,8 @@
+# Aerodynamics: drag coefficient (Cd) curves from RASAero.
+# EXAMPLE CURVES ONLY. Replace with the RASAero export.
+#
+# Each value is either a CSV file (first column Mach, second column Cd)
+# or a single number for a constant Cd.
+
+cd_power_off: data/drag/example_cd_power_off.csv   # engine off (coasting)
+cd_power_on: data/drag/example_cd_power_on.csv     # engine burning

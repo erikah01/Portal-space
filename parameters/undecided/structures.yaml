@@ -1,0 +1,46 @@
+# Structures: body, nose cone, fins and component masses.
+# ALL NUMBERS ARE MADE-UP PLACEHOLDERS. Move this file to testing/ or decided/
+# when real numbers are filled in.
+#
+# Positions are in metres from the TAIL (bottom) of the rocket, upwards.
+# Masses here are the rocket WITHOUT the engine, tanks and propellant
+# (those are in propulsion.yaml).
+
+radius_m: 0.10          # body tube outer radius
+length_m: 5.0           # tail to nose tip
+
+components:
+  # length_m is optional: with it, the part counts as a cylinder, without it as a point
+  - name: nose cone
+    mass_kg: 3.0
+    position_m: 4.7
+  - name: avionics
+    mass_kg: 3.0
+    position_m: 4.1
+  - name: recovery bay
+    mass_kg: 6.0
+    position_m: 3.7
+  - name: airframe
+    mass_kg: 18.0
+    position_m: 2.5
+    length_m: 5.0
+  - name: fins
+    mass_kg: 4.0
+    position_m: 0.2
+
+nose:
+  length_m: 0.8
+  kind: von karman      # also: conical, ogive, lvhaack, elliptical, tangent, powerseries
+
+fins:
+  count: 4
+  root_chord_m: 0.35
+  tip_chord_m: 0.15
+  span_m: 0.16
+  sweep_length_m: 0.15  # how far back the tip's front edge sits from the root's front edge
+  position_m: 0.40      # front (top) edge of the fin root
+
+tail: null              # boat tail, or null for none. Example:
+# tail:
+#   length_m: 0.15
+#   bottom_radius_m: 0.08

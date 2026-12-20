@@ -1,0 +1,5 @@
+# Nansen total mass flow from the injector pressure-drop analysis: 3.3 kg/s for 11.5 s.
+# One total column; split with mixture_ratio 1.17 in propulsion.yaml.
+time_s,total_kg_s
+0,3.3
+11.5,3.3

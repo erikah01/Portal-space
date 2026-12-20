@@ -1,0 +1,43 @@
+# Propulsion: engine, tanks, thrust curve and mass flow.
+# ALL NUMBERS ARE MADE-UP PLACEHOLDERS.
+#
+# Positions are in metres from the TAIL of the rocket, like structures.yaml.
+
+# CSV files from the propulsion project. Columns are read by position:
+#   thrust curve: time [s], thrust [N]
+#   mass flow:    time [s], oxidizer (LOX) [kg/s], fuel (ethanol) [kg/s]
+#             or: time [s], total [kg/s]  (then split using mixture_ratio below)
+# The burn ends at the last time in the thrust curve file.
+# Set mass_flow_file to null to use a simpler motor (see "generic" below).
+thrust_curve_file: data/thrust_curves/example_8kN.csv
+mass_flow_file: data/mass_flow/example_8kN.csv
+
+mixture_ratio: 1.3           # O/F, oxidizer flow / fuel flow. Only used if the mass flow file has one total column
+
+position_m: 0.0              # nozzle exit
+nozzle_radius_m: 0.05
+
+# Engine, tanks, valves and plumbing, without propellant
+dry_mass_kg: 25.0
+dry_center_of_mass_m: 1.2
+dry_inertia_kg_m2: [8.0, 8.0, 0.1]   # [pitch, yaw, roll] about its own centre of mass
+
+# Tank sizes. The propellant mass is the mass flow file's total plus residual_kg.
+tanks:
+  oxidizer:
+    radius_m: 0.09
+    height_m: 0.80
+    position_m: 1.0          # centre of the tank
+    residual_kg: 0.0         # LOX left in the tank at burnout
+  fuel:
+    radius_m: 0.09
+    height_m: 0.80
+    position_m: 2.0
+    residual_kg: 0.0
+
+# Only used when mass_flow_file is null
+generic:
+  propellant_mass_kg: 33.4
+  chamber_radius_m: 0.09
+  chamber_height_m: 1.8
+  chamber_position_m: 1.5    # centre of the propellant
