@@ -1,0 +1,23 @@
+# Launch: site, rail, wind and simulation settings. PLACEHOLDER NUMBERS.
+
+site:
+  latitude_deg: 69.29        # placeholder: Andøya
+  longitude_deg: 16.02
+  elevation_m: 0.0
+
+rail:
+  length_m: 12.0
+  angle_deg: 84.0            # 90 = straight up
+  heading_deg: 90.0          # compass direction the rail leans, 0 = north, 90 = east
+  buttons:                   # positions from the tail of the rocket
+    upper_position_m: 2.5
+    lower_position_m: 0.6
+    angular_position_deg: 45
+
+wind:                        # constant wind at all heights for now
+  speed_m_s: 0.0
+  from_direction_deg: 0.0    # where the wind comes FROM, 0 = north
+
+simulation:
+  stop_at_apogee: false      # true = stop at apogee and skip the descent
+  max_time_s: 600
