@@ -1,0 +1,47 @@
+# Nansen as flown, 3 August 2026, Utsira.
+# Source: "Project Nansen post-flight analysis" (Seibt), Table 1, unless marked GUESS.
+# Positions in metres from the tail.
+
+radius_m: 0.137          # 274 mm max diameter (the upper part steps down to 254 mm; ignored)
+length_m: 6.86           # measured
+
+# Measured total dry mass is 149.5 kg (engine and tanks included). The split
+# between structures (here) and propulsion (55 kg in propulsion.yaml) and every
+# position below are GUESSES. Mass and centre of gravity sums to 149.5 kg + nitrogen.
+components:
+  - name: nose cone        # 4 kg is from the report; position GUESS
+    mass_kg: 4.0
+    position_m: 6.25
+  - name: recovery and flotation   # GUESS
+    mass_kg: 10.0
+    position_m: 5.4
+  - name: electronics bay  # GUESS
+    mass_kg: 6.0
+    position_m: 4.8
+  - name: airframe         # stringers, rings, shell. GUESS
+    mass_kg: 45.0
+    position_m: 2.93
+    length_m: 5.86
+  - name: fins and fin can # GUESS
+    mass_kg: 12.0
+    position_m: 0.4
+  - name: other            # wiring, fasteners, plumbing not in propulsion. GUESS
+    mass_kg: 17.5
+    position_m: 3.0
+  - name: nitrogen         # 3.78 kg is from the report; it stays aboard. Position GUESS
+    mass_kg: 3.78
+    position_m: 4.2
+
+nose:
+  length_m: 1.0            # report: detachable 1 m von Karman
+  kind: von karman
+
+fins:                      # 3 trapezoidal fins (report). Dimensions are GUESSES
+  count: 3
+  root_chord_m: 0.40
+  tip_chord_m: 0.15
+  span_m: 0.25
+  sweep_length_m: 0.25
+  position_m: 0.45
+
+tail: null

@@ -1,0 +1,23 @@
+# Nansen engine. Source: post-flight analysis (Seibt) unless marked GUESS.
+thrust_curve_file: data/nansen/thrust_approx.csv   # approximation, see the file
+mass_flow_file: data/nansen/mass_flow.csv          # 3.3 kg/s total
+mixture_ratio: 1.17                                # O/F in flight (fuel-rich)
+
+position_m: 0.0
+nozzle_radius_m: 0.06        # GUESS
+
+dry_mass_kg: 55.0            # engine, stainless tanks, valves, N2 bottle. GUESS (share of 149.5 kg)
+dry_center_of_mass_m: 1.6    # GUESS
+dry_inertia_kg_m2: [25.0, 25.0, 0.5]   # GUESS
+
+tanks:
+  oxidizer:                  # 20.88 L loaded = 23.8 kg; about 3.3 kg left at burnout
+    radius_m: 0.12           # GUESS
+    height_m: 0.55           # GUESS (fits 20.9 L plus ullage)
+    position_m: 1.4          # GUESS
+    residual_kg: 3.34
+  fuel:                      # 21.15 L loaded = 17.8 kg; ran (nearly) dry
+    radius_m: 0.12
+    height_m: 0.55
+    position_m: 2.2          # GUESS
+    residual_kg: 0.31

@@ -1,0 +1,21 @@
+site:                        # Utsira
+  latitude_deg: 59.31
+  longitude_deg: 4.88
+  elevation_m: 0.0
+
+rail:
+  length_m: 16.34            # known
+  angle_deg: 75.0            # set
+  heading_deg: 270.0         # GUESS, does not affect the comparison without wind
+  buttons:                   # GUESS
+    upper_position_m: 3.0
+    lower_position_m: 0.8
+    angular_position_deg: 60
+
+wind:                        # unknown
+  speed_m_s: 0.0
+  from_direction_deg: 0.0
+
+simulation:
+  stop_at_apogee: true       # the nosecone came off 2 s after burnout; the descent is not modelled
+  max_time_s: 120

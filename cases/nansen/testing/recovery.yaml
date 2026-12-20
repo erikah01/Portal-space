@@ -1,0 +1,3 @@
+# Only the powered phase of Nansen is compared, so no parachutes.
+enabled: false
+parachutes: []

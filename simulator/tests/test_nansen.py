@@ -1,30 +1,50 @@
-"""Check 3: Nansen's flight.
+"""Check 3: Nansen's flight (3 August 2026, Utsira).
 
-With Nansen's input, the powered phase should match the post-flight analysis.
-Apogee cannot be used, because the nose cone separated 2 s after burnout.
+Nansen's parameters are in cases/nansen/. Only the powered phase is compared,
+because the nosecone separated about 2 s after burnout and nothing after that
+can be checked. The target numbers and their ranges (16th-84th percentile) are
+from Table 6 of the Nansen post-flight analysis (Seibt).
 
-To turn this test on, put Nansen's parameter files in parameters_nansen/
-(same layout as parameters/) and its curves in data/.
+Several of Nansen's inputs are guesses (mass positions, fin size, thrust curve
+shape), so this test says "our setup reproduces the reconstruction", not
+"the simulator is proven correct".
 """
 
 import pytest
 
-from simulator import inputs, results, simulate
+from simulator import analytic, inputs, results, simulate
 
-NANSEN_DIR = inputs.ROOT / "parameters_nansen"
-BURNOUT_ALTITUDE_M = 1480
-BURNOUT_SPEED_M_S = 272
-TOTAL_IMPULSE_NS = 71000
-TOLERANCE = 0.05  # 5 %, to be agreed
+NANSEN_DIR = inputs.ROOT / "cases" / "nansen"
 
 
-@pytest.mark.skipif(not NANSEN_DIR.exists(), reason="Nansen's parameter files are not added yet")
-def test_nansen_powered_phase():
-    from simulator import analytic
-
+@pytest.fixture(scope="module")
+def nansen():
     p = inputs.load_all(NANSEN_DIR)
-    p["launch"].setdefault("simulation", {})["stop_at_apogee"] = True
-    s = results.summary(simulate.simulate(p))
-    assert analytic.total_impulse(p) == pytest.approx(TOTAL_IMPULSE_NS, rel=TOLERANCE)
-    assert s["burnout_altitude_m"] == pytest.approx(BURNOUT_ALTITUDE_M, rel=TOLERANCE)
-    assert s["burnout_speed_m_s"] == pytest.approx(BURNOUT_SPEED_M_S, rel=TOLERANCE)
+    return p, results.summary(simulate.simulate(p))
+
+
+def test_total_impulse(nansen):
+    p, _ = nansen
+    assert 68_000 <= analytic.total_impulse(p) <= 73_000
+
+
+def test_burnout_altitude(nansen):
+    _, s = nansen
+    assert 1410 <= s["burnout_altitude_m"] <= 1560  # reconstruction: 1480 m
+
+
+def test_burnout_speed(nansen):
+    _, s = nansen
+    assert 259 <= s["burnout_speed_m_s"] <= 284  # reconstruction: 272 m/s
+
+
+def test_max_dynamic_pressure(nansen):
+    _, s = nansen
+    assert s["max_dynamic_pressure_pa"] == pytest.approx(40_000, rel=0.10)  # reconstruction: 40 kPa
+
+
+def test_rail_exit_speed(nansen):
+    _, s = nansen
+    # video: 29.8 m/s. Loose limit, because the thrust ramp-up and the rail
+    # button positions are guesses.
+    assert s["rail_exit_speed_m_s"] == pytest.approx(29.8, rel=0.10)

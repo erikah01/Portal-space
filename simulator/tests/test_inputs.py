@@ -52,3 +52,21 @@ def test_read_csv_rejects_time_going_backwards(tmp_path):
     f.write_text("0,0\n2,8000\n1,0\n")
     with pytest.raises(ValueError, match="increase"):
         inputs.read_csv(f, n_columns=2)
+
+
+def test_mass_flow_with_one_total_column_is_split(tmp_path, params):
+    import copy
+
+    from simulator import propulsion
+
+    f = tmp_path / "flow.csv"
+    f.write_text("time_s,total_kg_s\n0,3.3\n11.5,3.3\n")
+    p = copy.deepcopy(params)
+    p["propulsion"]["mass_flow_file"] = str(f)
+    p["propulsion"]["mixture_ratio"] = 1.17
+    flow = propulsion.mass_flow(p)
+    assert flow[0, 1] == pytest.approx(3.3 * 1.17 / 2.17)
+    assert flow[0, 2] == pytest.approx(3.3 / 2.17)
+    del p["propulsion"]["mixture_ratio"]
+    with pytest.raises(ValueError, match="mixture_ratio"):
+        propulsion.mass_flow(p)

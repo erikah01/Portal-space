@@ -6,10 +6,13 @@
 # CSV files from the propulsion project. Columns are read by position:
 #   thrust curve: time [s], thrust [N]
 #   mass flow:    time [s], oxidizer (LOX) [kg/s], fuel (ethanol) [kg/s]
+#             or: time [s], total [kg/s]  (then split using mixture_ratio below)
 # The burn ends at the last time in the thrust curve file.
 # Set mass_flow_file to null to use a simpler motor (see "generic" below).
 thrust_curve_file: data/thrust_curves/example_8kN.csv
 mass_flow_file: data/mass_flow/example_8kN.csv
+
+mixture_ratio: 1.3           # O/F, oxidizer flow / fuel flow. Only used if the mass flow file has one total column
 
 position_m: 0.0              # nozzle exit
 nozzle_radius_m: 0.05

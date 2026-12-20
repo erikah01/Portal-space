@@ -1,0 +1,9 @@
+# Nansen thrust curve, APPROXIMATION built from the post-flight analysis (Seibt):
+# peak 7.42 kN, burn 11.5 s, total impulse 70.6 kNs (mean 6.14 kN).
+# Shape assumed: 0.5 s ramp up, straight decline to 5.42 kN, 0.5 s ramp down.
+# Replace with the scaled chamber-pressure curve (0.840 x 431.6 N/bar) when we have it.
+time_s,thrust_N
+0,0
+0.5,7420
+11.0,5416
+11.5,0

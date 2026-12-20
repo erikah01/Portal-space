@@ -4,6 +4,7 @@ The thrust curve and mass flow come from the propulsion project as CSV files:
 
     thrust curve:  time [s], thrust [N]
     mass flow:     time [s], oxidizer (LOX) flow [kg/s], fuel (ethanol) flow [kg/s]
+               or: time [s], total flow [kg/s]  (split with mixture_ratio in propulsion.yaml)
 
 If a mass flow file is given, the motor is a RocketPy LiquidMotor with one LOX
 tank and one ethanol tank emptied by those flows. If not, it is a GenericMotor
@@ -28,10 +29,24 @@ def thrust_curve(p):
 
 
 def mass_flow(p):
-    """Read the mass flow CSV. Returns columns time [s], oxidizer [kg/s], fuel [kg/s]."""
-    data = inputs.read_csv(p["propulsion"]["mass_flow_file"], n_columns=3, name="Mass flow")
+    """Read the mass flow CSV. Returns columns time [s], oxidizer [kg/s], fuel [kg/s].
+
+    The file may have separate oxidizer and fuel columns, or one total column.
+    With one total column, it is split using mixture_ratio (O/F) from propulsion.yaml.
+    """
+    prop = p["propulsion"]
+    data = inputs.read_csv(prop["mass_flow_file"], n_columns=(2, 3), name="Mass flow")
     if np.any(data[:, 1:] < 0):
         raise ValueError("Mass flow has negative values")
+    if data.shape[1] == 2:
+        of = prop.get("mixture_ratio")
+        if not of:
+            raise ValueError(
+                "The mass flow file has one total column, so propulsion.yaml needs "
+                "mixture_ratio (oxidizer mass flow / fuel mass flow)"
+            )
+        total = data[:, 1]
+        data = np.column_stack([data[:, 0], total * of / (1 + of), total / (1 + of)])
     return data
 
 

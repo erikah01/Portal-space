@@ -173,23 +173,27 @@ def read_csv(path, n_columns, name="CSV file"):
 
     Columns are used by position, not by header name, so files from other
     projects work as long as the columns are in the right order.
+    n_columns is the number of columns to use, or a tuple of allowed numbers
+    such as (2, 3); extra columns in the file are ignored.
     Returns a numpy array with one row per line.
     """
     path = resolve(path)
+    allowed = (n_columns,) if isinstance(n_columns, int) else tuple(n_columns)
     with open(path, encoding="utf-8-sig") as f:
         lines = [line.strip() for line in f if line.strip() and not line.startswith("#")]
     delimiter = ";" if ";" in lines[0] and "," not in lines[0] else ","
     rows = []
     for i, line in enumerate(lines):
-        cells = [cell.strip() for cell in line.split(delimiter)]
+        cells = [cell.strip() for cell in line.split(delimiter) if cell.strip()]
         try:
-            rows.append([float(cell) for cell in cells[:n_columns]])
+            rows.append([float(cell) for cell in cells[: max(allowed)]])
         except ValueError:
             if i == 0:
                 continue  # header line
             raise ValueError(f"{name} {path.name}: line {i + 1} is not numbers: {line!r}")
-        if len(rows[-1]) < n_columns:
-            raise ValueError(f"{name} {path.name}: line {i + 1} needs {n_columns} columns")
+        if len(rows[-1]) not in allowed or len(rows[-1]) != len(rows[0]):
+            wanted = " or ".join(str(n) for n in allowed)
+            raise ValueError(f"{name} {path.name}: line {i + 1} needs {wanted} columns")
     data = np.array(rows)
     if len(data) < 2:
         raise ValueError(f"{name} {path.name}: needs at least two rows of data")

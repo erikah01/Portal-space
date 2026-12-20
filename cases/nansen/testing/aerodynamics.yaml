@@ -1,0 +1,4 @@
+# Nansen had no RASAero curve. Constant Cd 0.44 is the value that "A Brave New World"
+# (Seibt) calibrated to Nansen. Nansen stayed subsonic (max Mach 0.81).
+cd_power_off: 0.44
+cd_power_on: 0.44

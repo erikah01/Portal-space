@@ -13,6 +13,7 @@ pip install -r requirements.txt
 
 python -m simulator.simulate                 # run with the files in parameters/
 python -m simulator.simulate --save my-test  # also save parameters + results in runs/
+python -m simulator.simulate --parameters cases/nansen   # run Nansen as flown
 pytest                                       # run the checks
 ```
 
@@ -21,6 +22,7 @@ pytest                                       # run the checks
 | Folder | What it holds |
 | --- | --- |
 | `parameters/` | All numbers a user can change, one YAML file per subsystem: structures, aerodynamics, propulsion, recovery, launch. Each file sits in `decided/`, `testing/` or `undecided/` depending on how certain the numbers are, and must be in only one of them. |
+| `cases/` | Fixed test cases with the same layout as `parameters/`. `cases/nansen/` is Nansen as flown, from the post-flight analysis. |
 | `data/` | CSV files: thrust curve and mass flow from the propulsion project, Cd curves from RASAero. |
 | `simulator/` | The code. One file per part of the rocket (see below). |
 | `runs/` | Saved runs. Not committed unless you add one on purpose. |
@@ -41,7 +43,7 @@ Columns are read by position, not by header name. A header line, `#` comment lin
 | File | Columns |
 | --- | --- |
 | Thrust curve | time [s], thrust [N] |
-| Mass flow | time [s], oxidizer (LOX) [kg/s], fuel (ethanol) [kg/s] |
+| Mass flow | time [s], oxidizer (LOX) [kg/s], fuel (ethanol) [kg/s], **or** time [s], total [kg/s] (split with `mixture_ratio` in `propulsion.yaml`) |
 | Cd curve | Mach, Cd |
 
 With a mass flow file, the motor is a RocketPy `LiquidMotor` with a LOX tank and an ethanol tank.
